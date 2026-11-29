@@ -1,0 +1,100 @@
+{
+  "clients": [
+    {
+      "id": "aa31ae84-a5f3-492a-99b1-a5f007f1d75d",
+      "name": "ИП Альфа (демо)",
+      "api_key": "bk_n77wfyjWMGha4S-t2xjZWaG8Ebjm7Og6FVaVQyvRFFM",
+      "key_id": "9eb5616f-68a8-4462-9b1d-487a8d0e73c4",
+      "accounts": [
+        {
+          "id": "364ecf5d-45c0-438a-8054-612e81156e42",
+          "number": "SIMb710a9a04fa6480fb84533eed5051276",
+          "name": "RUB demo",
+          "currency": "RUB",
+          "status": "open",
+          "balance": "7850.00",
+          "created_at": "2026-11-28T09:06:38.659790Z",
+          "closed_at": null
+        },
+        {
+          "id": "67bd739d-5cce-4a9f-a0a0-9c1c6394042d",
+          "number": "SIMf4fd3ccd46444390b728cf8798800e58",
+          "name": "BYN demo",
+          "currency": "BYN",
+          "status": "open",
+          "balance": "10000.00",
+          "created_at": "2026-11-28T09:06:38.711370Z",
+          "closed_at": null
+        },
+        {
+          "id": "15ec30ff-dc5f-4f6f-8de0-b01f303bf794",
+          "number": "SIM219c0d29a32749c19d769ae1b6b05f82",
+          "name": "USD demo",
+          "currency": "USD",
+          "status": "open",
+          "balance": "10010.00",
+          "created_at": "2026-11-28T09:06:38.734410Z",
+          "closed_at": null
+        },
+        {
+          "id": "df22228e-011d-4aed-b181-bcb506f1503e",
+          "number": "SIMca55c2a2a7f74e1ea95708371102d69e",
+          "name": "EUR demo",
+          "currency": "EUR",
+          "status": "open",
+          "balance": "10000.00",
+          "created_at": "2026-11-28T09:06:38.756588Z",
+          "closed_at": null
+        }
+      ]
+    },
+    {
+      "id": "53a69e08-e58a-4b82-977f-d6994d0ebbd1",
+      "name": "ИП Бета (демо)",
+      "api_key": "bk_o5cL5KrlpNvl1P6qA2r9Ce5p3gRVZfuk_95Uy0XPdu4",
+      "key_id": "86995436-6d61-4480-b99a-9437634d5fbc",
+      "accounts": [
+        {
+          "id": "ab87ac20-5ba7-4c36-88ce-378253cc02ec",
+          "number": "SIMc9c5bc46c8a84435af5d3ca3be4691a0",
+          "name": "RUB demo",
+          "currency": "RUB",
+          "status": "open",
+          "balance": "11250.00",
+          "created_at": "2026-11-28T09:06:38.784512Z",
+          "closed_at": null
+        },
+        {
+          "id": "3cd49258-d24e-40d2-9aef-d8909fc1742d",
+          "number": "SIMff33dc0c412545ae9bd3b33e137d4762",
+          "name": "BYN demo",
+          "currency": "BYN",
+          "status": "open",
+          "balance": "10000.00",
+          "created_at": "2026-11-28T09:06:38.812418Z",
+          "closed_at": null
+        },
+        {
+          "id": "2997440f-3bcf-4771-a0c4-562941c77eff",
+          "number": "SIM31116a3e173d4b9a9055fc9036eeec51",
+          "name": "USD demo",
+          "currency": "USD",
+          "status": "open",
+          "balance": "10000.00",
+          "created_at": "2026-11-28T09:06:38.844026Z",
+          "closed_at": null
+        },
+        {
+          "id": "3742eedc-5bbd-4424-b507-fe821a159b72",
+          "number": "SIM3625a45f18e54346b834c05dae713b56",
+          "name": "EUR demo",
+          "currency": "EUR",
+          "status": "open",
+          "balance": "10000.00",
+          "created_at": "2026-11-28T09:06:38.872056Z",
+          "closed_at": null
+        }
+      ]
+    }
+  ]
+}

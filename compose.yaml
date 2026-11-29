@@ -1,0 +1,44 @@
+name: fincontrol-bank
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: bank
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-bank}
+      POSTGRES_DB: bank
+    ports:
+      - "127.0.0.1:55432:5432"
+    volumes:
+      - bank_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U bank -d bank"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+  api:
+    build: .
+    environment:
+      BANK_DATABASE_URL: postgresql+psycopg://bank:${POSTGRES_PASSWORD:-bank}@db:5432/bank
+      BANK_ADMIN_KEY: ${BANK_ADMIN_KEY:?Set BANK_ADMIN_KEY in .env}
+      BANK_TEST_MODE: ${BANK_TEST_MODE:-false}
+      FX_RATE_SOURCE: ${FX_RATE_SOURCE:-nbrb}
+      NBRB_RATES_URL: ${NBRB_RATES_URL:-https://api.nbrb.by/exrates/rates?periodicity=0}
+      FX_RATE_CACHE_SECONDS: ${FX_RATE_CACHE_SECONDS:-300}
+      FX_RATE_HTTP_TIMEOUT: ${FX_RATE_HTTP_TIMEOUT:-5}
+      FX_MAX_RATE_AGE_DAYS: ${FX_MAX_RATE_AGE_DAYS:-7}
+      FX_DEFAULT_BUY_SPREAD_BPS: ${FX_DEFAULT_BUY_SPREAD_BPS:-50}
+      FX_DEFAULT_SELL_SPREAD_BPS: ${FX_DEFAULT_SELL_SPREAD_BPS:-50}
+      FX_DEFAULT_CASH_BUY_SPREAD_BPS: ${FX_DEFAULT_CASH_BUY_SPREAD_BPS:-100}
+      FX_DEFAULT_CASH_SELL_SPREAD_BPS: ${FX_DEFAULT_CASH_SELL_SPREAD_BPS:-100}
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health/ready')"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+volumes:
+  bank_data:
